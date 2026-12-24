@@ -330,6 +330,17 @@ h3 { font-family: var(--font-display); font-size: 17px; margin: 0 0 4px; font-we
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--accent);
+}
+
+.preset-swatch.icon-swatch svg {
+  width: 22px;
+  height: 22px;
+}
+
+.preset-swatch.icon-swatch.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .preset-swatch.color-swatch {

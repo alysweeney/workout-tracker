@@ -1054,8 +1054,10 @@ function renderCustomDayForm(customDayId) {
   backRow.querySelector('.back-btn').addEventListener('click', () => navigate('log'));
   wrap.appendChild(backRow);
 
-  const iconPresets = getAppTheme() === 'holiday' ? CUSTOM_DAY_ICON_PRESETS_HOLIDAY : CUSTOM_DAY_ICON_PRESETS;
-  const colorPresets = getAppTheme() === 'holiday' ? CUSTOM_DAY_COLOR_PRESETS_HOLIDAY : CUSTOM_DAY_COLOR_PRESETS;
+  const THEME_ICON_PRESETS = { holiday: CUSTOM_DAY_ICON_PRESETS_HOLIDAY, winter: CUSTOM_DAY_ICON_PRESETS_WINTER };
+  const THEME_COLOR_PRESETS = { holiday: CUSTOM_DAY_COLOR_PRESETS_HOLIDAY, winter: CUSTOM_DAY_COLOR_PRESETS_WINTER };
+  const iconPresets = THEME_ICON_PRESETS[getAppTheme()] || CUSTOM_DAY_ICON_PRESETS;
+  const colorPresets = THEME_COLOR_PRESETS[getAppTheme()] || CUSTOM_DAY_COLOR_PRESETS;
   let selectedColor = existingDay ? existingDay.color : colorPresets[0];
 
   const card = el('<div class="card"></div>');
@@ -1067,14 +1069,43 @@ function renderCustomDayForm(customDayId) {
     </div>
   `));
 
+  // Icon can now be either a short emoji string or hand-drawn SVG markup
+  // (Winter theme's muscle-group presets), so a plain text input can't be
+  // the single source of truth -- raw SVG as visible text would be
+  // unreadable. selectedIcon is the real value; the text input only handles
+  // typing a custom emoji, and a live preview badge (styled exactly like a
+  // real day card's icon badge, including the chosen color) shows the result.
+  let selectedIcon = existingDay ? existingDay.icon : iconPresets[0];
+  function isSvgIcon(val) {
+    return typeof val === 'string' && val.trim().startsWith('<svg');
+  }
+
   const iconField = el('<div class="field-group"><label>Icon</label></div>');
-  const iconInput = el(`<input type="text" id="custom-day-icon" maxlength="4" value="${existingDay ? existingDay.icon : iconPresets[0]}" style="width:64px; text-align:center; font-size:20px; margin-bottom:8px;" />`);
+  const iconPreview = el(`<div class="day-icon-badge" style="margin-bottom:10px; --day-color:${selectedColor}"></div>`);
+  function renderIconPreview() {
+    iconPreview.innerHTML = isSvgIcon(selectedIcon) ? selectedIcon : escapeHtml(selectedIcon);
+  }
+  renderIconPreview();
+  iconField.appendChild(iconPreview);
+
+  const iconInput = el(`<input type="text" id="custom-day-icon" maxlength="4" placeholder="Or type your own emoji" value="${isSvgIcon(selectedIcon) ? '' : escapeAttr(selectedIcon)}" style="width:100%; text-align:center; font-size:20px; margin-bottom:8px;" />`);
+  iconInput.addEventListener('input', () => {
+    if (!iconInput.value.trim()) return;
+    selectedIcon = iconInput.value.trim();
+    renderIconPreview();
+    iconPicker.querySelectorAll('.icon-swatch').forEach((b) => b.classList.remove('selected'));
+  });
   iconField.appendChild(iconInput);
+
   const iconPicker = el('<div class="preset-picker"></div>');
   iconPresets.forEach((ic) => {
-    const btn = el(`<button type="button" class="preset-swatch icon-swatch">${ic}</button>`);
+    const btn = el(`<button type="button" class="preset-swatch icon-swatch${ic === selectedIcon ? ' selected' : ''}">${ic}</button>`);
     btn.addEventListener('click', () => {
-      iconInput.value = ic;
+      selectedIcon = ic;
+      iconInput.value = isSvgIcon(ic) ? '' : ic;
+      renderIconPreview();
+      iconPicker.querySelectorAll('.icon-swatch').forEach((b) => b.classList.remove('selected'));
+      btn.classList.add('selected');
     });
     iconPicker.appendChild(btn);
   });
@@ -1087,6 +1118,7 @@ function renderCustomDayForm(customDayId) {
     const btn = el(`<button type="button" class="preset-swatch color-swatch${c === selectedColor ? ' selected' : ''}" style="background:${c};"></button>`);
     btn.addEventListener('click', () => {
       selectedColor = c;
+      iconPreview.style.setProperty('--day-color', c);
       colorPicker.querySelectorAll('.color-swatch').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');
     });
@@ -1196,7 +1228,7 @@ function renderCustomDayForm(customDayId) {
       showToast('Give this day a name');
       return;
     }
-    const icon = iconInput.value.trim() || '🏋️';
+    const icon = selectedIcon || '🏋️';
 
     const exercises = [];
     exerciseList.querySelectorAll('.custom-exercise-row').forEach((row) => {

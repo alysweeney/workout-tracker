@@ -107,6 +107,66 @@ const WINTER_ICON_CHEST_TRICEPS = `<svg viewBox="0 0 24 28" fill="none" stroke="
 const WINTER_ICON_CARDIO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 12 L7 12 L9 6 L12 18 L14 9 L16 14 L18 12 L21 12" />
 </svg>`;
+// Extra body-region icons for the Custom Day picker (Winter theme), beyond
+// the ones the fixed 5-day plan already needed.
+const WINTER_ICON_FULL_BODY = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="3.5" r="2.2" stroke-width="1.6" opacity="0.3" />
+  <g stroke-width="2.6">
+    <path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+</svg>`;
+const WINTER_ICON_UPPER_BODY = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="3.5" r="2.2" stroke-width="1.6" opacity="0.3" />
+  <g stroke-width="1.6" opacity="0.3">
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="2.6">
+    <path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+  </g>
+</svg>`;
+const WINTER_ICON_GLUTES = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L15 7" />
+    <path d="M9 7 L8 15.5" /><path d="M15 7 L16 15.5" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+    <path d="M8.5 19.5 L7.3 27" /><path d="M15.5 19.5 L16.7 27" />
+  </g>
+  <g stroke-width="2.8">
+    <path d="M7.5 15.5 Q9 20 12 19.3 Q15 20 16.5 15.5" />
+    <path d="M12 16.8 L12 19.3" stroke-width="1.6" />
+  </g>
+</svg>`;
+const WINTER_ICON_ABS = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="1.9">
+    <path d="M10.3 9.6 L13.7 9.6" /><path d="M10.3 12.2 L13.7 12.2" /><path d="M10.3 14.8 L13.7 14.8" />
+  </g>
+</svg>`;
+const WINTER_ICON_SHOULDERS = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="2.6"><path d="M8.5 7.4 L15.5 7.4" /></g>
+  <circle cx="8.5" cy="7.4" r="1.9" fill="currentColor" stroke="none" />
+  <circle cx="15.5" cy="7.4" r="1.9" fill="currentColor" stroke="none" />
+</svg>`;
+const WINTER_ICON_CHEST = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="2.6"><path d="M9 7 L8.4 11.5 L15.6 11.5 L15 7" /></g>
+</svg>`;
 const WINTER_ICON_CLASS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="8" cy="6" r="2.1" fill="currentColor" stroke="none" />
   <path d="M8 8.6 C5 9 4.3 11.5 4.3 14.5 L4.3 18" />
@@ -157,6 +217,23 @@ const CUSTOM_DAY_COLOR_PRESETS = ['#3d5a6c', '#a85a6b', '#4a6741', '#7a4a2b', '#
 // a day created in December still gets on-theme suggestions.
 const CUSTOM_DAY_ICON_PRESETS_HOLIDAY = ['🎄', '🎁', '⛄', '❄️', '🦌', '🧦', '🍪', '🕯️', '🔔', '🧣'];
 const CUSTOM_DAY_COLOR_PRESETS_HOLIDAY = ['#b7342f', '#2f6b4a', '#a8822f', '#8c2f3a', '#3d6b7a', '#5c4a6b'];
+
+// Winter theme's custom-day presets: hand-drawn body-region icons (same
+// language as the fixed-day icons) instead of emoji, covering common custom
+// workout focuses beyond the fixed plan's own muscle groups.
+const CUSTOM_DAY_ICON_PRESETS_WINTER = [
+  WINTER_ICON_FULL_BODY,
+  WINTER_ICON_UPPER_BODY,
+  WINTER_ICON_LEGS,
+  WINTER_ICON_GLUTES,
+  WINTER_ICON_ABS,
+  WINTER_ICON_SHOULDERS,
+  WINTER_ICON_CHEST,
+  WINTER_ICON_BACK_BICEPS,
+  WINTER_ICON_CARDIO,
+  WINTER_ICON_CLASS,
+];
+const CUSTOM_DAY_COLOR_PRESETS_WINTER = ['#3f6e8c', '#3f8f95', '#5a7fa6', '#2f5c75', '#6fa3b8', '#4a7a99'];
 
 const WORKOUT_PLAN = [
   {
