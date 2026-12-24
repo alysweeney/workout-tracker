@@ -54,10 +54,72 @@ const CHEST_TRICEPS_COOLDOWN = {
   ],
 };
 
-const CARDIO_META = { id: 'cardio', name: 'Cardio', icon: '🍁', color: '#a0653a', holidayIcon: '🦌', holidayColor: '#a8463a', winterIcon: '💨', winterColor: '#4a7a99' };
+// Winter-theme day icons: hand-drawn (not emoji) so the theme reads as its
+// own thing rather than borrowing another icon set. One shared minimal body
+// silhouette per icon (dim, low-opacity) with the day's target muscle group
+// redrawn bold/highlighted on top -- the same technique muscle-group
+// selectors use in real fitness apps, chosen because abstract single-shape
+// icons didn't read clearly as a body part at this size. `currentColor`
+// picks up --day-color via .day-icon-badge's `color`, so these tint
+// per-day automatically, same as the emoji-based themes. Legs and Legs
+// (Optional) intentionally share WINTER_ICON_LEGS, not separate icons.
+const WINTER_ICON_BACK_BICEPS = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="2.6">
+    <path d="M9 7 L6 12" /><path d="M6 12 L5 18" /><path d="M15 7 L18 12" /><path d="M18 12 L19 18" />
+  </g>
+  <circle cx="6.3" cy="11" r="1.6" fill="currentColor" stroke="none" />
+  <circle cx="17.7" cy="11" r="1.6" fill="currentColor" stroke="none" />
+</svg>`;
+const WINTER_ICON_LEGS = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+  </g>
+  <g stroke-width="2.6">
+    <path d="M9.5 16 L8 22" /><path d="M8 22 L7.3 27" /><path d="M14.5 16 L16 22" /><path d="M16 22 L16.7 27" />
+  </g>
+</svg>`;
+const WINTER_ICON_SHOULDERS_ABS = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12 L5 18" /><path d="M15 7 L18 12 L19 18" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="2.6"><path d="M8.5 7.4 L15.5 7.4" /></g>
+  <circle cx="8.5" cy="7.4" r="1.9" fill="currentColor" stroke="none" />
+  <circle cx="15.5" cy="7.4" r="1.9" fill="currentColor" stroke="none" />
+  <g stroke-width="1.8"><path d="M10.5 12 L13.5 12" /><path d="M10.5 14.6 L13.5 14.6" /></g>
+</svg>`;
+const WINTER_ICON_CHEST_TRICEPS = `<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6" opacity="0.3">
+    <circle cx="12" cy="3.5" r="2.2" /><path d="M9 7 L15 7" /><path d="M9 7 L8 16 L16 16 L15 7" />
+    <path d="M9 7 L6 12" /><path d="M15 7 L18 12" />
+    <path d="M9.5 16 L8 22 L7.3 27" /><path d="M14.5 16 L16 22 L16.7 27" />
+  </g>
+  <g stroke-width="2.6">
+    <path d="M9 7 L8.4 11.5 L15.6 11.5 L15 7" /><path d="M6 12 L5 18" /><path d="M18 12 L19 18" />
+  </g>
+</svg>`;
+const WINTER_ICON_CARDIO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12 L7 12 L9 6 L12 18 L14 9 L16 14 L18 12 L21 12" />
+</svg>`;
+const WINTER_ICON_CLASS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="8" cy="6" r="2.1" fill="currentColor" stroke="none" />
+  <path d="M8 8.6 C5 9 4.3 11.5 4.3 14.5 L4.3 18" />
+  <path d="M8 8.6 C11 9 11.7 11.5 11.7 14.5 L11.7 18" />
+  <circle cx="16.5" cy="6" r="2.1" fill="currentColor" stroke="none" />
+  <path d="M16.5 8.6 C13.8 9 13.1 11.5 13.1 14.5 L13.1 18" />
+  <path d="M16.5 8.6 C19.2 9 19.9 11.5 19.9 14.5 L19.9 18" />
+</svg>`;
+
+const CARDIO_META = { id: 'cardio', name: 'Cardio', icon: '🍁', color: '#a0653a', holidayIcon: '🦌', holidayColor: '#a8463a', winterIcon: WINTER_ICON_CARDIO, winterColor: '#4a7a99' };
 const CARDIO_ACTIVITIES = ['Incline Treadmill Walk', 'StairMaster', 'Spin Bike', 'Elliptical', 'Swimming', 'Outdoor Run/Walk', 'Other'];
 
-const CLASS_META = { id: 'class', name: 'Class', icon: '🧘', color: '#6b4570', holidayIcon: '🎄', holidayColor: '#3f7a52', winterIcon: '🔷', winterColor: '#5d8fa3' };
+const CLASS_META = { id: 'class', name: 'Class', icon: '🧘', color: '#6b4570', holidayIcon: '🎄', holidayColor: '#3f7a52', winterIcon: WINTER_ICON_CLASS, winterColor: '#5d8fa3' };
 const CLASS_TYPES = ['Lagree', 'Spin', 'Pilates', 'Yoga', 'Hot Yoga', 'Hot Pilates', 'Other'];
 
 // Config driving the two "simple" activity types (not the fixed 5-day lifting
@@ -104,7 +166,7 @@ const WORKOUT_PLAN = [
     color: '#8c3a4a',
     holidayIcon: '🧤',
     holidayColor: '#c0203d',
-    winterIcon: '💧',
+    winterIcon: WINTER_ICON_BACK_BICEPS,
     winterColor: '#3f6e8c',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: UPPER_BODY_WARMUP_STRETCHES },
     cooldown: BACK_BICEPS_COOLDOWN,
@@ -127,7 +189,7 @@ const WORKOUT_PLAN = [
     color: '#6b7d4f',
     holidayIcon: '⛄',
     holidayColor: '#2f6b4a',
-    winterIcon: '🌊',
+    winterIcon: WINTER_ICON_LEGS,
     winterColor: '#3f8f95',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: LEG_WARMUP_STRETCHES },
     cooldown: LEGS_COOLDOWN,
@@ -150,7 +212,7 @@ const WORKOUT_PLAN = [
     color: '#d2691e',
     holidayIcon: '🔔',
     holidayColor: '#a8822f',
-    winterIcon: '⭐',
+    winterIcon: WINTER_ICON_SHOULDERS_ABS,
     winterColor: '#5a7fa6',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: UPPER_BODY_WARMUP_STRETCHES },
     cooldown: SHOULDERS_ABS_COOLDOWN,
@@ -173,7 +235,7 @@ const WORKOUT_PLAN = [
     color: '#b5482f',
     holidayIcon: '🎁',
     holidayColor: '#8c2f3a',
-    winterIcon: '💎',
+    winterIcon: WINTER_ICON_CHEST_TRICEPS,
     winterColor: '#2f5c75',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: UPPER_BODY_WARMUP_STRETCHES },
     cooldown: CHEST_TRICEPS_COOLDOWN,
@@ -195,7 +257,7 @@ const WORKOUT_PLAN = [
     color: '#c48a1f',
     holidayIcon: '❄️',
     holidayColor: '#3d6b7a',
-    winterIcon: '🌙',
+    winterIcon: WINTER_ICON_LEGS,
     winterColor: '#6fa3b8',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: LEG_WARMUP_STRETCHES },
     cooldown: LEGS_COOLDOWN,
