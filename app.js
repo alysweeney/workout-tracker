@@ -66,17 +66,27 @@ function el(html) {
   return t.content.firstElementChild;
 }
 
-// ---------- Theme (fall / holiday) ----------
+// ---------- Theme (fall / holiday / winter) ----------
 // A per-device display preference, not synced to the account -- same reasoning
 // as the local draft autosave: purely cosmetic, no need to round-trip through
 // Firestore. The <head> inline script in index.html applies it before first
-// paint to avoid a flash of the wrong theme.
+// paint to avoid a flash of the wrong theme, and duplicates the seasonal
+// default below since it runs before this file loads.
+const APP_THEMES = ['fall', 'holiday', 'winter'];
+function seasonalDefaultTheme() {
+  const now = new Date();
+  const m = now.getMonth(); // 0-indexed
+  const d = now.getDate();
+  // Dec 26 through end of Feb: Winter (icy blue/vanilla). Rest of the year: Fall.
+  if ((m === 11 && d >= 26) || m === 0 || m === 1) return 'winter';
+  return 'fall';
+}
 function getAppTheme() {
   try {
-    return localStorage.getItem('workoutTrackerAppTheme') === 'holiday' ? 'holiday' : 'fall';
-  } catch (e) {
-    return 'fall';
-  }
+    const stored = localStorage.getItem('workoutTrackerAppTheme');
+    if (APP_THEMES.includes(stored)) return stored;
+  } catch (e) {}
+  return seasonalDefaultTheme();
 }
 function setAppTheme(theme) {
   try {
@@ -84,14 +94,17 @@ function setAppTheme(theme) {
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', theme);
 }
-// Built-in days/activity types carry a holidayIcon/holidayColor alongside
-// their default (fall) icon/color; custom days don't, so these fall back to
-// the object's own chosen icon/color untouched.
+// Built-in days/activity types can carry a <theme>Icon/<theme>Color alongside
+// their default (fall) icon/color (e.g. holidayIcon/holidayColor); custom
+// days and themes with no override for this object both fall back to its
+// own chosen icon/color untouched.
 function themedIcon(obj) {
-  return getAppTheme() === 'holiday' && obj.holidayIcon ? obj.holidayIcon : obj.icon;
+  const theme = getAppTheme();
+  return theme !== 'fall' && obj[theme + 'Icon'] ? obj[theme + 'Icon'] : obj.icon;
 }
 function themedColor(obj) {
-  return getAppTheme() === 'holiday' && obj.holidayColor ? obj.holidayColor : obj.color;
+  const theme = getAppTheme();
+  return theme !== 'fall' && obj[theme + 'Color'] ? obj[theme + 'Color'] : obj.color;
 }
 
 // ---------- Storage (Firestore-backed, live cache kept in sync via onSnapshot) ----------
@@ -1664,8 +1677,9 @@ function openSettingsModal() {
         <div class="field-group" style="margin-bottom:18px;">
           <label>Theme</label>
           <div class="metric-toggle" id="theme-toggle">
-            <button type="button" data-theme="fall" class="${getAppTheme() === 'holiday' ? '' : 'active'}">🍂 Fall</button>
+            <button type="button" data-theme="fall" class="${getAppTheme() === 'fall' ? 'active' : ''}">🍂 Fall</button>
             <button type="button" data-theme="holiday" class="${getAppTheme() === 'holiday' ? 'active' : ''}">🎄 Holiday</button>
+            <button type="button" data-theme="winter" class="${getAppTheme() === 'winter' ? 'active' : ''}">❄️ Winter</button>
           </div>
         </div>
         <div class="modal-actions">

@@ -18,9 +18,20 @@
 <script>
   (function () {
     try {
-      if (localStorage.getItem('workoutTrackerAppTheme') === 'holiday') {
+      var theme = localStorage.getItem('workoutTrackerAppTheme');
+      if (theme !== 'fall' && theme !== 'holiday' && theme !== 'winter') {
+        // No explicit preference saved yet -- same seasonal default app.js
+        // computes (duplicated here since this runs before app.js loads).
+        var now = new Date();
+        var m = now.getMonth(), d = now.getDate();
+        theme = (m === 11 && d >= 26) || m === 0 || m === 1 ? 'winter' : 'fall';
+      }
+      if (theme === 'holiday') {
         document.documentElement.setAttribute('data-theme', 'holiday');
         document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1f3d2a');
+      } else if (theme === 'winter') {
+        document.documentElement.setAttribute('data-theme', 'winter');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#141a1f');
       }
     } catch (e) {}
   })();
