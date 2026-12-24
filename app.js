@@ -70,23 +70,22 @@ function el(html) {
 // A per-device display preference, not synced to the account -- same reasoning
 // as the local draft autosave: purely cosmetic, no need to round-trip through
 // Firestore. The <head> inline script in index.html applies it before first
-// paint to avoid a flash of the wrong theme, and duplicates the seasonal
-// default below since it runs before this file loads.
+// paint to avoid a flash of the wrong theme, and duplicates the default-theme
+// logic below since it runs before this file loads.
 const APP_THEMES = ['fall', 'holiday', 'winter'];
-function seasonalDefaultTheme() {
-  const now = new Date();
-  const m = now.getMonth(); // 0-indexed
-  const d = now.getDate();
-  // Dec 26 through end of Feb: Winter (icy blue/vanilla). Rest of the year: Fall.
-  if ((m === 11 && d >= 26) || m === 0 || m === 1) return 'winter';
-  return 'fall';
+// Winter is meant to become the neutral, year-round default (not a seasonal
+// theme that reverts come spring) -- a one-time permanent cutover, not a
+// recurring annual window.
+const WINTER_DEFAULT_CUTOVER = new Date('2026-12-26T00:00:00');
+function computeDefaultTheme() {
+  return new Date() >= WINTER_DEFAULT_CUTOVER ? 'winter' : 'fall';
 }
 function getAppTheme() {
   try {
     const stored = localStorage.getItem('workoutTrackerAppTheme');
     if (APP_THEMES.includes(stored)) return stored;
   } catch (e) {}
-  return seasonalDefaultTheme();
+  return computeDefaultTheme();
 }
 function setAppTheme(theme) {
   try {

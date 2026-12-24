@@ -20,11 +20,11 @@
     try {
       var theme = localStorage.getItem('workoutTrackerAppTheme');
       if (theme !== 'fall' && theme !== 'holiday' && theme !== 'winter') {
-        // No explicit preference saved yet -- same seasonal default app.js
+        // No explicit preference saved yet -- same default-theme logic app.js
         // computes (duplicated here since this runs before app.js loads).
-        var now = new Date();
-        var m = now.getMonth(), d = now.getDate();
-        theme = (m === 11 && d >= 26) || m === 0 || m === 1 ? 'winter' : 'fall';
+        // Winter becomes the permanent default from this date on, not a
+        // seasonal window that reverts in spring.
+        theme = new Date() >= new Date('2026-12-26T00:00:00') ? 'winter' : 'fall';
       }
       if (theme === 'holiday') {
         document.documentElement.setAttribute('data-theme', 'holiday');
