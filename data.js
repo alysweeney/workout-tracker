@@ -54,10 +54,10 @@ const CHEST_TRICEPS_COOLDOWN = {
   ],
 };
 
-const CARDIO_META = { id: 'cardio', name: 'Cardio', icon: '🍁', color: '#a0653a', holidayIcon: '🦌', holidayColor: '#a8463a', winterColor: '#4a7a99' };
+const CARDIO_META = { id: 'cardio', name: 'Cardio', icon: '🍁', color: '#a0653a', holidayIcon: '🦌', holidayColor: '#a8463a', winterIcon: '💨', winterColor: '#4a7a99' };
 const CARDIO_ACTIVITIES = ['Incline Treadmill Walk', 'StairMaster', 'Spin Bike', 'Elliptical', 'Swimming', 'Outdoor Run/Walk', 'Other'];
 
-const CLASS_META = { id: 'class', name: 'Class', icon: '🧘', color: '#6b4570', holidayIcon: '🎄', holidayColor: '#3f7a52', winterColor: '#5d8fa3' };
+const CLASS_META = { id: 'class', name: 'Class', icon: '🧘', color: '#6b4570', holidayIcon: '🎄', holidayColor: '#3f7a52', winterIcon: '🔷', winterColor: '#5d8fa3' };
 const CLASS_TYPES = ['Lagree', 'Spin', 'Pilates', 'Yoga', 'Hot Yoga', 'Hot Pilates', 'Other'];
 
 // Config driving the two "simple" activity types (not the fixed 5-day lifting
@@ -104,6 +104,7 @@ const WORKOUT_PLAN = [
     color: '#8c3a4a',
     holidayIcon: '🧤',
     holidayColor: '#c0203d',
+    winterIcon: '🧊',
     winterColor: '#3f6e8c',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: UPPER_BODY_WARMUP_STRETCHES },
     cooldown: BACK_BICEPS_COOLDOWN,
@@ -126,6 +127,7 @@ const WORKOUT_PLAN = [
     color: '#6b7d4f',
     holidayIcon: '⛄',
     holidayColor: '#2f6b4a',
+    winterIcon: '🏔️',
     winterColor: '#3f8f95',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: LEG_WARMUP_STRETCHES },
     cooldown: LEGS_COOLDOWN,
@@ -148,6 +150,7 @@ const WORKOUT_PLAN = [
     color: '#d2691e',
     holidayIcon: '🔔',
     holidayColor: '#a8822f',
+    winterIcon: '⛸️',
     winterColor: '#5a7fa6',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: UPPER_BODY_WARMUP_STRETCHES },
     cooldown: SHOULDERS_ABS_COOLDOWN,
@@ -170,6 +173,7 @@ const WORKOUT_PLAN = [
     color: '#b5482f',
     holidayIcon: '🎁',
     holidayColor: '#8c2f3a',
+    winterIcon: '🧣',
     winterColor: '#2f5c75',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: UPPER_BODY_WARMUP_STRETCHES },
     cooldown: CHEST_TRICEPS_COOLDOWN,
@@ -191,6 +195,7 @@ const WORKOUT_PLAN = [
     color: '#c48a1f',
     holidayIcon: '❄️',
     holidayColor: '#3d6b7a',
+    winterIcon: '🌨️',
     winterColor: '#6fa3b8',
     warmup: { cardio: CARDIO_WARMUP_NOTE, stretches: LEG_WARMUP_STRETCHES },
     cooldown: LEGS_COOLDOWN,
